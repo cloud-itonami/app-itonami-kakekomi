@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { HigaishaHoukoku } from './HigaishaHoukoku.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +17,45 @@ import type {
 
 export namespace KabariJoukyou {
   export type PropertyKeys =
-    | 'coverageState'
-    | 'coveredCount'
+    | 'absentMeans'
+    | 'canonicalTargetId'
+    | 'coverageId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'iso3166Alpha3'
-    | 'totalJurisdictions'
+    | 'isPrimarySource'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationLevel'
+    | 'verifiedDate';
 
-  export type Links = {};
+  export interface Links {
+    readonly coverageRecord: HigaishaHoukoku.ObjectSet;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageState'
+     *   display name: 'AbsentMeans'
      */
-    readonly coverageState: $PropType['string'] | undefined;
+    readonly absentMeans: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoveredCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coveredCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageId'
+     */
+    readonly coverageId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -55,12 +68,6 @@ export namespace KabariJoukyou {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,9 +89,21 @@ export namespace KabariJoukyou {
     /**
      *   property status: active
      *
-     *   display name: 'TotalJurisdictions'
+     *   display name: 'IsPrimarySource'
      */
-    readonly totalJurisdictions: $PropType['integer'] | undefined;
+    readonly isPrimarySource: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +116,18 @@ export namespace KabariJoukyou {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationLevel'
+     */
+    readonly verificationLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedDate'
+     */
+    readonly verifiedDate: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -118,16 +149,16 @@ export interface KabariJoukyou extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KabariJoukyou';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'coverageId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KabariJoukyou.ObjectSet;
     props: KabariJoukyou.Props;
     linksType: KabariJoukyou.Links;
     strictProps: KabariJoukyou.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'coverageId';
     apiName: 'KabariJoukyou';
-    description: 'Explicit record of jurisdiction coverage status, distinguishing absent from not-yet-collected.';
+    description: "Explicit record of coverage status for a jurisdiction or data dimension, distinguishing 'not applicable' from 'not yet collected'.";
     displayName: 'Coverage Status';
     icon: {
       type: 'blueprint';
@@ -136,28 +167,36 @@ export interface KabariJoukyou extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      coverageRecord: $ObjectMetadata.Link<HigaishaHoukoku, true>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'coverageId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageState'
+       *   display name: 'AbsentMeans'
        */
-      coverageState: $PropertyDef<'string', 'nullable', 'single'>;
+      absentMeans: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoveredCount'
+       *   display name: 'CanonicalTargetId'
        */
-      coveredCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageId'
+       */
+      coverageId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,12 +209,6 @@ export interface KabariJoukyou extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,21 @@ export interface KabariJoukyou extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalJurisdictions'
+       *   display name: 'IsPrimarySource'
        */
-      totalJurisdictions: $PropertyDef<'integer', 'nullable', 'single'>;
+      isPrimarySource: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,10 +257,22 @@ export interface KabariJoukyou extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationLevel'
+       */
+      verificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedDate'
+       */
+      verifiedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.KabariJoukyou';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'coverageId';
     type: 'object';
     visibility: undefined;
   };
@@ -225,7 +282,7 @@ export const KabariJoukyou = {
   type: 'object',
   apiName: 'KabariJoukyou',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'coverageId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KabariJoukyou',

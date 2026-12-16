@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagInsuranceRequirementDeadline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    applicableHanZaiTypes: {
+      displayName: 'ApplicableHanZaiTypes';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageCategory: {
+      displayName: 'CoverageCategory';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deadlineDays: {
-      displayName: 'DeadlineDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,16 +53,34 @@ export namespace flagInsuranceRequirementDeadline {
       nullable: false;
       type: 'string';
     };
-    mustObtainLocally: {
-      displayName: 'MustObtainLocally';
+    houkokuId: {
+      displayName: 'HoukokuId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    irreversibleIfNotCollected: {
+      displayName: 'IrreversibleIfNotCollected';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    requirementName: {
-      displayName: 'RequirementName';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,45 +95,61 @@ export namespace flagInsuranceRequirementDeadline {
       nullable: false;
       type: 'string';
     };
-    verificationStatus: {
-      displayName: 'VerificationStatus';
+    yokenDescription: {
+      displayName: 'YokenDescription';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: 'string';
+    };
+    yokenId: {
+      displayName: 'YokenId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
   };
 
   /**
-   * Mark an insurance claim requirement with its deadline proximity for downstream alerting.
+   * Update the last-updated timestamp and flag whether the requirement has a critical collection deadline.
    */
   export interface Params {
+    readonly applicableHanZaiTypes: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageCategory?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deadlineDays: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mustObtainLocally: ActionParam.PrimitiveType<'boolean'>;
+    readonly houkokuId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requirementName: ActionParam.PrimitiveType<'string'>;
+    readonly irreversibleIfNotCollected: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly yokenDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly yokenId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an insurance claim requirement with its deadline proximity for downstream alerting.
+     * Update the last-updated timestamp and flag whether the requirement has a critical collection deadline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagInsuranceRequirementDeadline.Params,
@@ -124,29 +164,34 @@ export namespace flagInsuranceRequirementDeadline {
 }
 
 /**
- * Mark an insurance claim requirement with its deadline proximity for downstream alerting.
+ * Update the last-updated timestamp and flag whether the requirement has a critical collection deadline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} applicableHanZaiTypes
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [coverageCategory]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} deadlineDays
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} mustObtainLocally
- * @param {ActionParam.PrimitiveType<"string">} requirementName
+ * @param {ActionParam.PrimitiveType<"string">} [houkokuId]
+ * @param {ActionParam.PrimitiveType<"boolean">} irreversibleIfNotCollected
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} yokenDescription
+ * @param {ActionParam.PrimitiveType<"string">} yokenId
  */
 export interface flagInsuranceRequirementDeadline extends ActionDefinition<flagInsuranceRequirementDeadline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagInsuranceRequirementDeadline';
-    description: 'Mark an insurance claim requirement with its deadline proximity for downstream alerting.';
-    displayName: 'Flag Insurance Deadline';
+    description: 'Update the last-updated timestamp and flag whether the requirement has a critical collection deadline.';
+    displayName: 'Flag Insurance Requirement Deadline';
     modifiedEntities: {
       HokenSeikyuuYoken: {
         created: true;

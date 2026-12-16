@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kakekomi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,26 @@ export const objHigaishaHoukoku = defineObject({
   apiName: "HigaishaHoukoku",
   displayName: "Victim Report",
   pluralDisplayName: "Victim Reports",
-  description: "A record of a crime victim's initial report, linking jurisdiction, crime type, and consular needs.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A record of a traveler's overseas crime victim report, linking jurisdiction, crime type, and insurance claim status.",
+  primaryKeyPropertyApiName: "houkokuId",
+  titlePropertyApiName: "houkokuId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    houkokuId: str(),
+    houkokuTimestamp: ts(),
     iso3166Alpha3: str(),
-    crimeTypeCode: str(),
-    reportTimestamp: ts(),
-    hasConsularNeed: bool(),
-    insuranceClaimFiled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    hanZaiTypeCode: str(),
+    hokenSeikyuuRequired: bool(),
+    kaiikiVerificationStatus: str(),
+    ryoujiTetsuzukiStarted: bool(),
+    coverageId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,44 +157,25 @@ export const objHanZaiTypePlaybook = defineObject({
   apiName: "HanZaiTypePlaybook",
   displayName: "Crime Type Playbook",
   pluralDisplayName: "Crime Type Playbooks",
-  description: "Initial-response steps for a specific crime type, independent of jurisdiction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "Initial-response procedure for a specific crime type, independent of jurisdiction.",
+  primaryKeyPropertyApiName: "playbookId",
+  titlePropertyApiName: "playbookId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    crimeTypeName: str(),
-    initialSteps: str(),
-    urgencyLevel: int(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHoukokuKaiiki = defineObject({
-  apiName: "HoukokuKaiiki",
-  displayName: "Jurisdiction Emergency Record",
-  pluralDisplayName: "Jurisdiction Emergency Records",
-  description: "Emergency numbers and local names for victim reports per jurisdiction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    iso3166Alpha3: str(),
-    emergencyNumber: str(),
-    localReportName: str(),
-    verificationStatus: str(),
-    verifiedDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    playbookId: str(),
+    hanZaiTypeName: str(),
+    initialResponseSteps: str(),
+    evidencePreservationRequired: bool(),
+    lastReviewed: ts(),
+    reviewStatus: str(),
+    houkokuId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,20 +185,25 @@ export const objRyoujiTetsuzuki = defineObject({
   apiName: "RyoujiTetsuzuki",
   displayName: "Consular Procedure",
   pluralDisplayName: "Consular Procedures",
-  description: "Japanese consular procedures for nationals abroad, such as passport loss or travel documents.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A Japanese consular procedure available to travelers abroad (passport loss, travel document for return, etc.).",
+  primaryKeyPropertyApiName: "tetsuzukiId",
+  titlePropertyApiName: "tetsuzukiId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    procedureName: str(),
+    tetsuzukiId: str(),
+    tetsuzukiName: str(),
     requiredDocuments: str(),
-    estimatedDuration: int(),
-    verificationStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    estimatedProcessingDays: int(),
+    consularOfficeRequired: bool(),
+    lastVerified: ts(),
+    houkokuId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,20 +213,25 @@ export const objHokenSeikyuuYoken = defineObject({
   apiName: "HokenSeikyuuYoken",
   displayName: "Insurance Claim Requirement",
   pluralDisplayName: "Insurance Claim Requirements",
-  description: "Overseas travel insurance claim requirements that must be met locally before filing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A documentation requirement for overseas travel insurance claims that must be collected at the incident site.",
+  primaryKeyPropertyApiName: "yokenId",
+  titlePropertyApiName: "yokenId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    requirementName: str(),
-    mustObtainLocally: bool(),
-    deadlineDays: int(),
-    verificationStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    yokenId: str(),
+    yokenDescription: str(),
+    irreversibleIfNotCollected: bool(),
+    applicableHanZaiTypes: str(),
+    coverageCategory: str(),
+    lastUpdated: ts(),
+    houkokuId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,189 +241,228 @@ export const objKabariJoukyou = defineObject({
   apiName: "KabariJoukyou",
   displayName: "Coverage Status",
   pluralDisplayName: "Coverage Statuses",
-  description: "Explicit record of jurisdiction coverage status, distinguishing absent from not-yet-collected.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "Explicit record of coverage status for a jurisdiction or data dimension, distinguishing 'not applicable' from 'not yet collected'.",
+  primaryKeyPropertyApiName: "coverageId",
+  titlePropertyApiName: "coverageId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    coverageId: str(),
     iso3166Alpha3: str(),
-    coverageState: str(),
-    totalJurisdictions: int(),
-    coveredCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    absentMeans: str(),
+    verificationLevel: str(),
+    verifiedDate: ts(),
+    isPrimarySource: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHigaishaHoukokuHasPlaybook = defineLink({
-  apiName: "higaishaHoukokuHasPlaybook",
+export const objHoukokuKaiiki = defineObject({
+  apiName: "HoukokuKaiiki",
+  displayName: "Report Acknowledgment",
+  pluralDisplayName: "Report Acknowledgments",
+  description: "Acknowledgment record for a filed victim report, tracking verification and follow-up status.",
+  primaryKeyPropertyApiName: "kaiikiId",
+  titlePropertyApiName: "kaiikiId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    kaiikiId: str(),
+    houkokuId: str(),
+    acknowledgmentTimestamp: ts(),
+    verificationComplete: bool(),
+    followUpRequired: bool(),
+    notes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkHoukokuHasPlaybook = defineLink({
+  apiName: "houkokuHasPlaybook",
   one: {
     object: objHigaishaHoukoku,
     metadata: {
-      apiName: "playbooks",
-      displayName: "playbooks",
-      pluralDisplayName: "playbooks",
+      apiName: "playbook",
+      displayName: "playbook",
+      pluralDisplayName: "playbook",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHanZaiTypePlaybook,
     metadata: {
-      apiName: "victimReports",
-      displayName: "victimReports",
-      pluralDisplayName: "victimReports",
+      apiName: "relatedReports",
+      displayName: "relatedReports",
+      pluralDisplayName: "relatedReports",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "houkokuId",
 });
 
-export const linkHigaishaHoukokuInJurisdiction = defineLink({
-  apiName: "higaishaHoukokuInJurisdiction",
+export const linkHoukokuHasTetsuzuki = defineLink({
+  apiName: "houkokuHasTetsuzuki",
   one: {
     object: objHigaishaHoukoku,
     metadata: {
-      apiName: "jurisdictions",
-      displayName: "jurisdictions",
-      pluralDisplayName: "jurisdictions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHoukokuKaiiki,
-    metadata: {
-      apiName: "victimReports",
-      displayName: "victimReports",
-      pluralDisplayName: "victimReports",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHigaishaHoukokuNeedsConsular = defineLink({
-  apiName: "higaishaHoukokuNeedsConsular",
-  one: {
-    object: objHigaishaHoukoku,
-    metadata: {
-      apiName: "consularProcedures",
-      displayName: "consularProcedures",
-      pluralDisplayName: "consularProcedures",
+      apiName: "tetsuzuki",
+      displayName: "tetsuzuki",
+      pluralDisplayName: "tetsuzuki",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRyoujiTetsuzuki,
     metadata: {
-      apiName: "victimReports",
-      displayName: "victimReports",
-      pluralDisplayName: "victimReports",
+      apiName: "relatedReports",
+      displayName: "relatedReports",
+      pluralDisplayName: "relatedReports",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "houkokuId",
 });
 
-export const linkHigaishaHoukokuRequiresInsurance = defineLink({
-  apiName: "higaishaHoukokuRequiresInsurance",
+export const linkHoukokuHasYoken = defineLink({
+  apiName: "houkokuHasYoken",
   one: {
     object: objHigaishaHoukoku,
     metadata: {
-      apiName: "insuranceRequirements",
-      displayName: "insuranceRequirements",
-      pluralDisplayName: "insuranceRequirements",
+      apiName: "yoken",
+      displayName: "yoken",
+      pluralDisplayName: "yoken",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHokenSeikyuuYoken,
     metadata: {
-      apiName: "victimReports",
-      displayName: "victimReports",
-      pluralDisplayName: "victimReports",
+      apiName: "relatedReports",
+      displayName: "relatedReports",
+      pluralDisplayName: "relatedReports",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "houkokuId",
 });
 
-export const linkHokenSeikyuuYokenInJurisdiction = defineLink({
-  apiName: "hokenSeikyuuYokenInJurisdiction",
+export const linkJurisdictionHasCoverage = defineLink({
+  apiName: "jurisdictionHasCoverage",
   one: {
-    object: objHokenSeikyuuYoken,
+    object: objKabariJoukyou,
     metadata: {
-      apiName: "jurisdictions",
-      displayName: "jurisdictions",
-      pluralDisplayName: "jurisdictions",
+      apiName: "coverageRecord",
+      displayName: "coverageRecord",
+      pluralDisplayName: "coverageRecord",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHigaishaHoukoku,
+    metadata: {
+      apiName: "reportsInJurisdiction",
+      displayName: "reportsInJurisdiction",
+      pluralDisplayName: "reportsInJurisdiction",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "coverageId",
+});
+
+export const linkHoukokuHasKaiiki = defineLink({
+  apiName: "houkokuHasKaiiki",
+  one: {
+    object: objHigaishaHoukoku,
+    metadata: {
+      apiName: "kaiiki",
+      displayName: "kaiiki",
+      pluralDisplayName: "kaiiki",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHoukokuKaiiki,
     metadata: {
-      apiName: "insuranceRequirements",
-      displayName: "insuranceRequirements",
-      pluralDisplayName: "insuranceRequirements",
+      apiName: "relatedReports",
+      displayName: "relatedReports",
+      pluralDisplayName: "relatedReports",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "houkokuId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kakekomiHigaishaHoukokuToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kakekomiHigaishaHoukokuGovernedRecords",
+      displayName: "kakekomiHigaishaHoukokuGovernedRecords",
+      pluralDisplayName: "kakekomiHigaishaHoukokuGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHigaishaHoukoku,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kakekomiHigaishaHoukokuToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kakekomiHigaishaHoukokuDomainItems",
+      displayName: "kakekomiHigaishaHoukokuDomainItems",
+      pluralDisplayName: "kakekomiHigaishaHoukokuDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHigaishaHoukoku,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterHigaishaHoukoku = defineCreateObjectAction({
   objectType: objHigaishaHoukoku,
   apiName: "register-higaisha-houkoku",
   displayName: "Register Victim Report",
-  description: "Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs.",
+  description: "Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    houkokuId: reqStr(),
+    houkokuTimestamp: reqTs(),
     iso3166Alpha3: reqStr(),
-    crimeTypeCode: reqStr(),
-    reportTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateHoukokuKaiikiVerification = defineCreateObjectAction({
-  objectType: objHoukokuKaiiki,
-  apiName: "update-houkoku-kaiiki-verification",
-  displayName: "Update Jurisdiction Verification",
-  description: "Update the verification status and date for a jurisdiction emergency record.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    iso3166Alpha3: reqStr(),
-    emergencyNumber: reqStr(),
-    localReportName: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagInsuranceRequirementDeadline = defineCreateObjectAction({
-  objectType: objHokenSeikyuuYoken,
-  apiName: "flag-insurance-requirement-deadline",
-  displayName: "Flag Insurance Deadline",
-  description: "Mark an insurance claim requirement with its deadline proximity for downstream alerting.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    requirementName: reqStr(),
-    mustObtainLocally: reqBool(),
-    deadlineDays: reqInt(),
+    hanZaiTypeCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,13 +475,13 @@ export const actionRecordCoverageGap = defineCreateObjectAction({
   objectType: objKabariJoukyou,
   apiName: "record-coverage-gap",
   displayName: "Record Coverage Gap",
-  description: "Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability.",
+  description: "Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    coverageId: reqStr(),
     iso3166Alpha3: reqStr(),
-    coverageState: reqStr(),
-    totalJurisdictions: reqInt(),
+    absentMeans: reqStr(),
+    verificationLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,13 +494,51 @@ export const actionReviewHanzaiTypePlaybook = defineCreateObjectAction({
   objectType: objHanZaiTypePlaybook,
   apiName: "review-hanzai-type-playbook",
   displayName: "Review Crime Type Playbook",
-  description: "Mark a crime type playbook as reviewed and update its last-updated timestamp.",
+  description: "Update the review status and timestamp of a crime type playbook after editorial review.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    crimeTypeName: reqStr(),
-    initialSteps: reqStr(),
-    urgencyLevel: reqInt(),
+    playbookId: reqStr(),
+    hanZaiTypeName: reqStr(),
+    initialResponseSteps: reqStr(),
+    evidencePreservationRequired: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateHoukokuKaiikiVerification = defineCreateObjectAction({
+  objectType: objHoukokuKaiiki,
+  apiName: "update-houkoku-kaiiki-verification",
+  displayName: "Update Report Acknowledgment Verification",
+  description: "Mark a report acknowledgment as verified or flag it for follow-up.",
+  status: "active",
+  parameterConfiguration: {
+    kaiikiId: reqStr(),
+    houkokuId: reqStr(),
+    acknowledgmentTimestamp: reqTs(),
+    verificationComplete: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFlagInsuranceRequirementDeadline = defineCreateObjectAction({
+  objectType: objHokenSeikyuuYoken,
+  apiName: "flag-insurance-requirement-deadline",
+  displayName: "Flag Insurance Requirement Deadline",
+  description: "Update the last-updated timestamp and flag whether the requirement has a critical collection deadline.",
+  status: "active",
+  parameterConfiguration: {
+    yokenId: reqStr(),
+    yokenDescription: reqStr(),
+    irreversibleIfNotCollected: reqBool(),
+    applicableHanZaiTypes: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

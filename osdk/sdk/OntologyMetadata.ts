@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/kakekomi-kaigai-higaisha-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/kakekomi-higaisha-houkoku-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-kakekomi-v1';
 /**

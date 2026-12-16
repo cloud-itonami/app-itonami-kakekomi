@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewHanzaiTypePlaybook {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    crimeTypeName: {
-      displayName: 'CrimeTypeName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,11 +29,11 @@ export namespace reviewHanzaiTypePlaybook {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    evidencePreservationRequired: {
+      displayName: 'EvidencePreservationRequired';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +47,59 @@ export namespace reviewHanzaiTypePlaybook {
       nullable: false;
       type: 'string';
     };
-    initialSteps: {
-      displayName: 'InitialSteps';
+    hanZaiTypeName: {
+      displayName: 'HanZaiTypeName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    houkokuId: {
+      displayName: 'HoukokuId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    initialResponseSteps: {
+      displayName: 'InitialResponseSteps';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lastReviewed: {
+      displayName: 'LastReviewed';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    playbookId: {
+      displayName: 'PlaybookId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    urgencyLevel: {
-      displayName: 'UrgencyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -80,28 +110,38 @@ export namespace reviewHanzaiTypePlaybook {
   };
 
   /**
-   * Mark a crime type playbook as reviewed and update its last-updated timestamp.
+   * Update the review status and timestamp of a crime type playbook after editorial review.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly crimeTypeName: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly evidencePreservationRequired: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly initialSteps: ActionParam.PrimitiveType<'string'>;
+    readonly hanZaiTypeName: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly houkokuId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly initialResponseSteps: ActionParam.PrimitiveType<'string'>;
+
+    readonly lastReviewed?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly playbookId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly urgencyLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +149,7 @@ export namespace reviewHanzaiTypePlaybook {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a crime type playbook as reviewed and update its last-updated timestamp.
+     * Update the review status and timestamp of a crime type playbook after editorial review.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewHanzaiTypePlaybook.Params,
@@ -124,28 +164,33 @@ export namespace reviewHanzaiTypePlaybook {
 }
 
 /**
- * Mark a crime type playbook as reviewed and update its last-updated timestamp.
+ * Update the review status and timestamp of a crime type playbook after editorial review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crimeTypeName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"boolean">} evidencePreservationRequired
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} initialSteps
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} hanZaiTypeName
+ * @param {ActionParam.PrimitiveType<"string">} [houkokuId]
+ * @param {ActionParam.PrimitiveType<"string">} initialResponseSteps
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} playbookId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} urgencyLevel
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewHanzaiTypePlaybook extends ActionDefinition<reviewHanzaiTypePlaybook.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewHanzaiTypePlaybook';
-    description: 'Mark a crime type playbook as reviewed and update its last-updated timestamp.';
+    description: 'Update the review status and timestamp of a crime type playbook after editorial review.';
     displayName: 'Review Crime Type Playbook';
     modifiedEntities: {
       HanZaiTypePlaybook: {

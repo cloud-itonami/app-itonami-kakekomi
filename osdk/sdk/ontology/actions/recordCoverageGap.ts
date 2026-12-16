@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordCoverageGap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageState: {
-      displayName: 'CoverageState';
+    absentMeans: {
+      displayName: 'AbsentMeans';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    coveredCount: {
-      displayName: 'CoveredCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    coverageId: {
+      displayName: 'CoverageId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -34,12 +40,6 @@ export namespace recordCoverageGap {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,11 +59,23 @@ export namespace recordCoverageGap {
       nullable: false;
       type: 'string';
     };
-    totalJurisdictions: {
-      displayName: 'TotalJurisdictions';
+    isPrimarySource: {
+      displayName: 'IsPrimarySource';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +89,33 @@ export namespace recordCoverageGap {
       nullable: false;
       type: 'string';
     };
+    verificationLevel: {
+      displayName: 'VerificationLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    verifiedDate: {
+      displayName: 'VerifiedDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability.
+   * Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable.
    */
   export interface Params {
-    readonly coverageState: ActionParam.PrimitiveType<'string'>;
+    readonly absentMeans: ActionParam.PrimitiveType<'string'>;
 
-    readonly coveredCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,17 +123,25 @@ export namespace recordCoverageGap {
 
     readonly iso3166Alpha3: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalJurisdictions: ActionParam.PrimitiveType<'integer'>;
+    readonly isPrimarySource?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability.
+     * Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCoverageGap.Params,
@@ -124,28 +156,32 @@ export namespace recordCoverageGap {
 }
 
 /**
- * Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability.
+ * Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} coverageState
- * @param {ActionParam.PrimitiveType<"integer">} [coveredCount]
+ * @param {ActionParam.PrimitiveType<"string">} absentMeans
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} coverageId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} iso3166Alpha3
- * @param {ActionParam.PrimitiveType<"integer">} totalJurisdictions
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPrimarySource]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} verificationLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedDate]
  */
 export interface recordCoverageGap extends ActionDefinition<recordCoverageGap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCoverageGap';
-    description: 'Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability.';
+    description: 'Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable.';
     displayName: 'Record Coverage Gap';
     modifiedEntities: {
       KabariJoukyou: {

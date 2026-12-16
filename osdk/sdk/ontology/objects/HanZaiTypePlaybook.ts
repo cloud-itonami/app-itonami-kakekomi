@@ -17,23 +17,34 @@ import type {
 
 export namespace HanZaiTypePlaybook {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crimeTypeName'
     | 'egressPermitted'
-    | 'entityId'
+    | 'evidencePreservationRequired'
     | 'executionMode'
     | 'governanceStatus'
-    | 'initialSteps'
-    | 'lastUpdated'
+    | 'hanZaiTypeName'
+    | 'houkokuId'
+    | 'initialResponseSteps'
+    | 'lastReviewed'
+    | 'ontologyVerificationState'
+    | 'playbookId'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly victimReports: $SingleLinkAccessor<HigaishaHoukoku>;
+    readonly relatedReports: $SingleLinkAccessor<HigaishaHoukoku>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,21 +54,15 @@ export namespace HanZaiTypePlaybook {
     /**
      *   property status: active
      *
-     *   display name: 'CrimeTypeName'
-     */
-    readonly crimeTypeName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EvidencePreservationRequired'
      */
-    readonly entityId: $PropType['string'];
+    readonly evidencePreservationRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,27 +78,57 @@ export namespace HanZaiTypePlaybook {
     /**
      *   property status: active
      *
-     *   display name: 'InitialSteps'
+     *   display name: 'HanZaiTypeName'
      */
-    readonly initialSteps: $PropType['string'] | undefined;
+    readonly hanZaiTypeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'HoukokuId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly houkokuId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InitialResponseSteps'
+     */
+    readonly initialResponseSteps: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastReviewed'
+     */
+    readonly lastReviewed: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlaybookId'
+     */
+    readonly playbookId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +156,16 @@ export interface HanZaiTypePlaybook extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HanZaiTypePlaybook';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'playbookId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HanZaiTypePlaybook.ObjectSet;
     props: HanZaiTypePlaybook.Props;
     linksType: HanZaiTypePlaybook.Links;
     strictProps: HanZaiTypePlaybook.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'playbookId';
     apiName: 'HanZaiTypePlaybook';
-    description: 'Initial-response steps for a specific crime type, independent of jurisdiction.';
+    description: 'Initial-response procedure for a specific crime type, independent of jurisdiction.';
     displayName: 'Crime Type Playbook';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface HanZaiTypePlaybook extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      victimReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
+      relatedReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'playbookId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,21 +201,15 @@ export interface HanZaiTypePlaybook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrimeTypeName'
-       */
-      crimeTypeName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EvidencePreservationRequired'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      evidencePreservationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +225,51 @@ export interface HanZaiTypePlaybook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InitialSteps'
+       *   display name: 'HanZaiTypeName'
        */
-      initialSteps: $PropertyDef<'string', 'nullable', 'single'>;
+      hanZaiTypeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'HoukokuId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      houkokuId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InitialResponseSteps'
+       */
+      initialResponseSteps: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastReviewed'
+       */
+      lastReviewed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlaybookId'
+       */
+      playbookId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,19 +279,13 @@ export interface HanZaiTypePlaybook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.HanZaiTypePlaybook';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'playbookId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +295,7 @@ export const HanZaiTypePlaybook = {
   type: 'object',
   apiName: 'HanZaiTypePlaybook',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'playbookId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HanZaiTypePlaybook',
