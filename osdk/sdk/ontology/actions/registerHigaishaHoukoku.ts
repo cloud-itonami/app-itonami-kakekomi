@@ -11,29 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHigaishaHoukoku {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageId: {
+      displayName: 'CoverageId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    crimeTypeCode: {
-      displayName: 'CrimeTypeCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,17 +47,29 @@ export namespace registerHigaishaHoukoku {
       nullable: false;
       type: 'string';
     };
-    hasConsularNeed: {
-      displayName: 'HasConsularNeed';
+    hanZaiTypeCode: {
+      displayName: 'HanZaiTypeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    hokenSeikyuuRequired: {
+      displayName: 'HokenSeikyuuRequired';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    insuranceClaimFiled: {
-      displayName: 'InsuranceClaimFiled';
+    houkokuId: {
+      displayName: 'HoukokuId';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
+    };
+    houkokuTimestamp: {
+      displayName: 'HoukokuTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     iso3166Alpha3: {
       displayName: 'Iso3166Alpha3';
@@ -65,11 +77,29 @@ export namespace registerHigaishaHoukoku {
       nullable: false;
       type: 'string';
     };
-    reportTimestamp: {
-      displayName: 'ReportTimestamp';
+    kaiikiVerificationStatus: {
+      displayName: 'KaiikiVerificationStatus';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ryoujiTetsuzukiStarted: {
+      displayName: 'RyoujiTetsuzukiStarted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +116,38 @@ export namespace registerHigaishaHoukoku {
   };
 
   /**
-   * Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs.
+   * Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crimeTypeCode: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasConsularNeed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hanZaiTypeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly insuranceClaimFiled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hokenSeikyuuRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly houkokuId: ActionParam.PrimitiveType<'string'>;
+
+    readonly houkokuTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly iso3166Alpha3: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly kaiikiVerificationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ryoujiTetsuzukiStarted?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace registerHigaishaHoukoku {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs.
+     * Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHigaishaHoukoku.Params,
@@ -132,29 +172,34 @@ export namespace registerHigaishaHoukoku {
 }
 
 /**
- * Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs.
+ * Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [coverageId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crimeTypeCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasConsularNeed]
- * @param {ActionParam.PrimitiveType<"boolean">} [insuranceClaimFiled]
+ * @param {ActionParam.PrimitiveType<"string">} hanZaiTypeCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [hokenSeikyuuRequired]
+ * @param {ActionParam.PrimitiveType<"string">} houkokuId
+ * @param {ActionParam.PrimitiveType<"timestamp">} houkokuTimestamp
  * @param {ActionParam.PrimitiveType<"string">} iso3166Alpha3
- * @param {ActionParam.PrimitiveType<"timestamp">} reportTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [kaiikiVerificationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [ryoujiTetsuzukiStarted]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerHigaishaHoukoku extends ActionDefinition<registerHigaishaHoukoku.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHigaishaHoukoku';
-    description: 'Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs.';
+    description: 'Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements.';
     displayName: 'Register Victim Report';
     modifiedEntities: {
       HigaishaHoukoku: {

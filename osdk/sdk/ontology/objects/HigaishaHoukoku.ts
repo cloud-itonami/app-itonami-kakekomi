@@ -2,9 +2,12 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HanZaiTypePlaybook } from './HanZaiTypePlaybook.js';
-import type { HoukokuKaiiki } from './HoukokuKaiiki.js';
 import type { RyoujiTetsuzuki } from './RyoujiTetsuzuki.js';
 import type { HokenSeikyuuYoken } from './HokenSeikyuuYoken.js';
+import type { KabariJoukyou } from './KabariJoukyou.js';
+import type { HoukokuKaiiki } from './HoukokuKaiiki.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +23,47 @@ import type {
 
 export namespace HigaishaHoukoku {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageId'
     | 'createdAt'
-    | 'crimeTypeCode'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasConsularNeed'
-    | 'insuranceClaimFiled'
+    | 'hanZaiTypeCode'
+    | 'hokenSeikyuuRequired'
+    | 'houkokuId'
+    | 'houkokuTimestamp'
     | 'iso3166Alpha3'
-    | 'reportTimestamp'
+    | 'kaiikiVerificationStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ryoujiTetsuzukiStarted'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consularProcedures: RyoujiTetsuzuki.ObjectSet;
-    readonly insuranceRequirements: HokenSeikyuuYoken.ObjectSet;
-    readonly jurisdictions: HoukokuKaiiki.ObjectSet;
-    readonly playbooks: HanZaiTypePlaybook.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly kaiiki: HoukokuKaiiki.ObjectSet;
+    readonly playbook: HanZaiTypePlaybook.ObjectSet;
+    readonly reportsInJurisdiction: $SingleLinkAccessor<KabariJoukyou>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly tetsuzuki: RyoujiTetsuzuki.ObjectSet;
+    readonly yoken: HokenSeikyuuYoken.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageId'
+     */
+    readonly coverageId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +73,9 @@ export namespace HigaishaHoukoku {
     /**
      *   property status: active
      *
-     *   display name: 'CrimeTypeCode'
-     */
-    readonly crimeTypeCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +91,27 @@ export namespace HigaishaHoukoku {
     /**
      *   property status: active
      *
-     *   display name: 'HasConsularNeed'
+     *   display name: 'HanZaiTypeCode'
      */
-    readonly hasConsularNeed: $PropType['boolean'] | undefined;
+    readonly hanZaiTypeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InsuranceClaimFiled'
+     *   display name: 'HokenSeikyuuRequired'
      */
-    readonly insuranceClaimFiled: $PropType['boolean'] | undefined;
+    readonly hokenSeikyuuRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'HoukokuId'
+     */
+    readonly houkokuId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'HoukokuTimestamp'
+     */
+    readonly houkokuTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +121,27 @@ export namespace HigaishaHoukoku {
     /**
      *   property status: active
      *
-     *   display name: 'ReportTimestamp'
+     *   display name: 'KaiikiVerificationStatus'
      */
-    readonly reportTimestamp: $PropType['timestamp'] | undefined;
+    readonly kaiikiVerificationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RyoujiTetsuzukiStarted'
+     */
+    readonly ryoujiTetsuzukiStarted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -134,16 +175,16 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HigaishaHoukoku';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'houkokuId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HigaishaHoukoku.ObjectSet;
     props: HigaishaHoukoku.Props;
     linksType: HigaishaHoukoku.Links;
     strictProps: HigaishaHoukoku.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'houkokuId';
     apiName: 'HigaishaHoukoku';
-    description: "A record of a crime victim's initial report, linking jurisdiction, crime type, and consular needs.";
+    description: "A record of a traveler's overseas crime victim report, linking jurisdiction, crime type, and insurance claim status.";
     displayName: 'Victim Report';
     icon: {
       type: 'blueprint';
@@ -152,21 +193,36 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consularProcedures: $ObjectMetadata.Link<RyoujiTetsuzuki, true>;
-      insuranceRequirements: $ObjectMetadata.Link<HokenSeikyuuYoken, true>;
-      jurisdictions: $ObjectMetadata.Link<HoukokuKaiiki, true>;
-      playbooks: $ObjectMetadata.Link<HanZaiTypePlaybook, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      kaiiki: $ObjectMetadata.Link<HoukokuKaiiki, true>;
+      playbook: $ObjectMetadata.Link<HanZaiTypePlaybook, true>;
+      reportsInJurisdiction: $ObjectMetadata.Link<KabariJoukyou, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      tetsuzuki: $ObjectMetadata.Link<RyoujiTetsuzuki, true>;
+      yoken: $ObjectMetadata.Link<HokenSeikyuuYoken, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'houkokuId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageId'
+       */
+      coverageId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,21 +232,9 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrimeTypeCode'
-       */
-      crimeTypeCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +250,27 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasConsularNeed'
+       *   display name: 'HanZaiTypeCode'
        */
-      hasConsularNeed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hanZaiTypeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InsuranceClaimFiled'
+       *   display name: 'HokenSeikyuuRequired'
        */
-      insuranceClaimFiled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hokenSeikyuuRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'HoukokuId'
+       */
+      houkokuId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'HoukokuTimestamp'
+       */
+      houkokuTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +280,27 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportTimestamp'
+       *   display name: 'KaiikiVerificationStatus'
        */
-      reportTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      kaiikiVerificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RyoujiTetsuzukiStarted'
+       */
+      ryoujiTetsuzukiStarted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +316,7 @@ export interface HigaishaHoukoku extends $ObjectTypeDefinition {
     };
     rid: 'ri.HigaishaHoukoku';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'houkokuId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +326,7 @@ export const HigaishaHoukoku = {
   type: 'object',
   apiName: 'HigaishaHoukoku',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'houkokuId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HigaishaHoukoku',

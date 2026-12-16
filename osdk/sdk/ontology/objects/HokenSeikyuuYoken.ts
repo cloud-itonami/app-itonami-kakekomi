@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HigaishaHoukoku } from './HigaishaHoukoku.js';
-import type { HoukokuKaiiki } from './HoukokuKaiiki.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,46 @@ import type {
 
 export namespace HokenSeikyuuYoken {
   export type PropertyKeys =
+    | 'applicableHanZaiTypes'
+    | 'canonicalTargetId'
+    | 'coverageCategory'
     | 'createdAt'
-    | 'deadlineDays'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mustObtainLocally'
-    | 'requirementName'
+    | 'houkokuId'
+    | 'irreversibleIfNotCollected'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'yokenDescription'
+    | 'yokenId';
 
   export interface Links {
-    readonly jurisdictions: HoukokuKaiiki.ObjectSet;
-    readonly victimReports: $SingleLinkAccessor<HigaishaHoukoku>;
+    readonly relatedReports: $SingleLinkAccessor<HigaishaHoukoku>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApplicableHanZaiTypes'
+     */
+    readonly applicableHanZaiTypes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageCategory'
+     */
+    readonly coverageCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +66,9 @@ export namespace HokenSeikyuuYoken {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDays'
-     */
-    readonly deadlineDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,15 +84,33 @@ export namespace HokenSeikyuuYoken {
     /**
      *   property status: active
      *
-     *   display name: 'MustObtainLocally'
+     *   display name: 'HoukokuId'
      */
-    readonly mustObtainLocally: $PropType['boolean'] | undefined;
+    readonly houkokuId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequirementName'
+     *   display name: 'IrreversibleIfNotCollected'
      */
-    readonly requirementName: $PropType['string'] | undefined;
+    readonly irreversibleIfNotCollected: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +126,15 @@ export namespace HokenSeikyuuYoken {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'YokenDescription'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly yokenDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'YokenId'
+     */
+    readonly yokenId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -123,16 +156,16 @@ export interface HokenSeikyuuYoken extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HokenSeikyuuYoken';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'yokenId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HokenSeikyuuYoken.ObjectSet;
     props: HokenSeikyuuYoken.Props;
     linksType: HokenSeikyuuYoken.Links;
     strictProps: HokenSeikyuuYoken.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'yokenId';
     apiName: 'HokenSeikyuuYoken';
-    description: 'Overseas travel insurance claim requirements that must be met locally before filing.';
+    description: 'A documentation requirement for overseas travel insurance claims that must be collected at the incident site.';
     displayName: 'Insurance Claim Requirement';
     icon: {
       type: 'blueprint';
@@ -141,19 +174,36 @@ export interface HokenSeikyuuYoken extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jurisdictions: $ObjectMetadata.Link<HoukokuKaiiki, true>;
-      victimReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
+      relatedReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'yokenId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApplicableHanZaiTypes'
+       */
+      applicableHanZaiTypes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageCategory'
+       */
+      coverageCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,21 +213,9 @@ export interface HokenSeikyuuYoken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDays'
-       */
-      deadlineDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +231,33 @@ export interface HokenSeikyuuYoken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MustObtainLocally'
+       *   display name: 'HoukokuId'
        */
-      mustObtainLocally: $PropertyDef<'boolean', 'nullable', 'single'>;
+      houkokuId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequirementName'
+       *   display name: 'IrreversibleIfNotCollected'
        */
-      requirementName: $PropertyDef<'string', 'nullable', 'single'>;
+      irreversibleIfNotCollected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,13 +273,19 @@ export interface HokenSeikyuuYoken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'YokenDescription'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      yokenDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'YokenId'
+       */
+      yokenId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.HokenSeikyuuYoken';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'yokenId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +295,7 @@ export const HokenSeikyuuYoken = {
   type: 'object',
   apiName: 'HokenSeikyuuYoken',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'yokenId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HokenSeikyuuYoken',

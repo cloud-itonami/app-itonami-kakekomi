@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HigaishaHoukoku } from './HigaishaHoukoku.js';
-import type { HokenSeikyuuYoken } from './HokenSeikyuuYoken.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,39 @@ import type {
 
 export namespace HoukokuKaiiki {
   export type PropertyKeys =
+    | 'acknowledgmentTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emergencyNumber'
-    | 'entityId'
     | 'executionMode'
+    | 'followUpRequired'
     | 'governanceStatus'
-    | 'iso3166Alpha3'
-    | 'localReportName'
+    | 'houkokuId'
+    | 'kaiikiId'
+    | 'notes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus'
-    | 'verifiedDate';
+    | 'verificationComplete';
 
   export interface Links {
-    readonly insuranceRequirements: $SingleLinkAccessor<HokenSeikyuuYoken>;
-    readonly victimReports: $SingleLinkAccessor<HigaishaHoukoku>;
+    readonly relatedReports: $SingleLinkAccessor<HigaishaHoukoku>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AcknowledgmentTimestamp'
+     */
+    readonly acknowledgmentTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,21 +65,15 @@ export namespace HoukokuKaiiki {
     /**
      *   property status: active
      *
-     *   display name: 'EmergencyNumber'
-     */
-    readonly emergencyNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FollowUpRequired'
+     */
+    readonly followUpRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +83,33 @@ export namespace HoukokuKaiiki {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Alpha3'
+     *   display name: 'HoukokuId'
      */
-    readonly iso3166Alpha3: $PropType['string'] | undefined;
+    readonly houkokuId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocalReportName'
+     *   display name: 'KaiikiId'
      */
-    readonly localReportName: $PropType['string'] | undefined;
+    readonly kaiikiId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'Notes'
+     */
+    readonly notes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,15 +125,9 @@ export namespace HoukokuKaiiki {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerificationComplete'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedDate'
-     */
-    readonly verifiedDate: $PropType['timestamp'] | undefined;
+    readonly verificationComplete: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,17 +149,17 @@ export interface HoukokuKaiiki extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HoukokuKaiiki';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'kaiikiId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HoukokuKaiiki.ObjectSet;
     props: HoukokuKaiiki.Props;
     linksType: HoukokuKaiiki.Links;
     strictProps: HoukokuKaiiki.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'kaiikiId';
     apiName: 'HoukokuKaiiki';
-    description: 'Emergency numbers and local names for victim reports per jurisdiction.';
-    displayName: 'Jurisdiction Emergency Record';
+    description: 'Acknowledgment record for a filed victim report, tracking verification and follow-up status.';
+    displayName: 'Report Acknowledgment';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +167,30 @@ export interface HoukokuKaiiki extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      insuranceRequirements: $ObjectMetadata.Link<HokenSeikyuuYoken, false>;
-      victimReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
+      relatedReports: $ObjectMetadata.Link<HigaishaHoukoku, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'kaiikiId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AcknowledgmentTimestamp'
+       */
+      acknowledgmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,21 +206,15 @@ export interface HoukokuKaiiki extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmergencyNumber'
-       */
-      emergencyNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FollowUpRequired'
+       */
+      followUpRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +224,33 @@ export interface HoukokuKaiiki extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Alpha3'
+       *   display name: 'HoukokuId'
        */
-      iso3166Alpha3: $PropertyDef<'string', 'nullable', 'single'>;
+      houkokuId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocalReportName'
+       *   display name: 'KaiikiId'
        */
-      localReportName: $PropertyDef<'string', 'nullable', 'single'>;
+      kaiikiId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Notes'
+       */
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,19 +266,13 @@ export interface HoukokuKaiiki extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerificationComplete'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedDate'
-       */
-      verifiedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verificationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.HoukokuKaiiki';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'kaiikiId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +282,7 @@ export const HoukokuKaiiki = {
   type: 'object',
   apiName: 'HoukokuKaiiki',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'kaiikiId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HoukokuKaiiki',

@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kakekomikaigaihigaisha.ontology
+(ontology cloud.itonami.kakekomihigaishahoukoku.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kakekomi")
-  (:iri-base "https://itonami.cloud/ns/kakekomi-kaigai-higaisha#")
+  (:iri-base "https://itonami.cloud/ns/kakekomi-higaisha-houkoku#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kakekomi-kaigai-higaisha/HigaishaHoukoku
+  (class :kakekomi-higaisha-houkoku/HigaishaHoukoku
     (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/iso3166Alpha3 :kakekomi-kaigai-higaisha/crimeTypeCode :kakekomi-kaigai-higaisha/reportTimestamp :kakekomi-kaigai-higaisha/hasConsularNeed :kakekomi-kaigai-higaisha/insuranceClaimFiled])
-    (:invariant "This corpus layer does not adjudicate; it only records procedures and references. Downstream systems propose but do not decide.")
-    (:meaning "governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/houkokuId)
+    (:required [:kakekomi-higaisha-houkoku/houkokuId :kakekomi-higaisha-houkoku/houkokuTimestamp :kakekomi-higaisha-houkoku/iso3166Alpha3 :kakekomi-higaisha-houkoku/hanZaiTypeCode :kakekomi-higaisha-houkoku/hokenSeikyuuRequired :kakekomi-higaisha-houkoku/kaiikiVerificationStatus :kakekomi-higaisha-houkoku/ryoujiTetsuzukiStarted :kakekomi-higaisha-houkoku/coverageId])
+    (:invariant "A HigaishaHoukoku must always reference exactly one HanZaiTypePlaybook via hanZaiTypeCode; the playbook must exist before the report is crea")
+    (:meaning "Domain invariant for victim reports"))
 
-  (class :kakekomi-kaigai-higaisha/HanZaiTypePlaybook
+  (class :kakekomi-higaisha-houkoku/HanZaiTypePlaybook
     (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/crimeTypeName :kakekomi-kaigai-higaisha/initialSteps :kakekomi-kaigai-higaisha/urgencyLevel :kakekomi-kaigai-higaisha/lastUpdated])
-    (:invariant "A jurisdiction absent from the corpus means not-yet-collected, never not-applicable. Downstream consumers must distinguish these states.")
-    (:meaning "data-integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/playbookId)
+    (:required [:kakekomi-higaisha-houkoku/playbookId :kakekomi-higaisha-houkoku/hanZaiTypeName :kakekomi-higaisha-houkoku/initialResponseSteps :kakekomi-higaisha-houkoku/evidencePreservationRequired :kakekomi-higaisha-houkoku/lastReviewed :kakekomi-higaisha-houkoku/reviewStatus :kakekomi-higaisha-houkoku/houkokuId])
+    (:invariant "A KabariJoukyou with absentMeans='not-yet-collected' must never be interpreted as 'not-applicable' by downstream consumers; the distinction")
+    (:meaning "Domain invariant for coverage records"))
 
-  (class :kakekomi-kaigai-higaisha/HoukokuKaiiki
+  (class :kakekomi-higaisha-houkoku/RyoujiTetsuzuki
     (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/iso3166Alpha3 :kakekomi-kaigai-higaisha/emergencyNumber :kakekomi-kaigai-higaisha/localReportName :kakekomi-kaigai-higaisha/verificationStatus :kakekomi-kaigai-higaisha/verifiedDate])
-    (:invariant "All cross-file joins use :jurisdiction/iso3166-alpha3 as the sole join key. No alternative join paths are permitted.")
-    (:meaning "structural"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/tetsuzukiId)
+    (:required [:kakekomi-higaisha-houkoku/tetsuzukiId :kakekomi-higaisha-houkoku/tetsuzukiName :kakekomi-higaisha-houkoku/requiredDocuments :kakekomi-higaisha-houkoku/estimatedProcessingDays :kakekomi-higaisha-houkoku/consularOfficeRequired :kakekomi-higaisha-houkoku/lastVerified :kakekomi-higaisha-houkoku/houkokuId])
+    (:invariant "A HoukokuKaiiki cannot have verificationComplete=true without a corresponding acknowledgmentTimestamp; verification is always time-bound.")
+    (:meaning "Domain invariant for report acknowledgments"))
 
-  (class :kakekomi-kaigai-higaisha/RyoujiTetsuzuki
+  (class :kakekomi-higaisha-houkoku/HokenSeikyuuYoken
     (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/procedureName :kakekomi-kaigai-higaisha/requiredDocuments :kakekomi-kaigai-higaisha/estimatedDuration :kakekomi-kaigai-higaisha/verificationStatus])
-    (:invariant "Every record must carry a verification status of either :verified-primary-source or :pending-primary-source. Unverified records must not be")
-    (:meaning "provenance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/yokenId)
+    (:required [:kakekomi-higaisha-houkoku/yokenId :kakekomi-higaisha-houkoku/yokenDescription :kakekomi-higaisha-houkoku/irreversibleIfNotCollected :kakekomi-higaisha-houkoku/applicableHanZaiTypes :kakekomi-higaisha-houkoku/coverageCategory :kakekomi-higaisha-houkoku/lastUpdated :kakekomi-higaisha-houkoku/houkokuId])
+    (:invariant "A HokenSeikyuuYoken with irreversibleIfNotCollected=true must be linked to at least one HigaishaHoukoku before the claim window closes.")
+    (:meaning "Domain invariant for insurance claim requirements"))
 
-  (class :kakekomi-kaigai-higaisha/HokenSeikyuuYoken
+  (class :kakekomi-higaisha-houkoku/KabariJoukyou
     (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/requirementName :kakekomi-kaigai-higaisha/mustObtainLocally :kakekomi-kaigai-higaisha/deadlineDays :kakekomi-kaigai-higaisha/verificationStatus])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/coverageId)
+    (:required [:kakekomi-higaisha-houkoku/coverageId :kakekomi-higaisha-houkoku/iso3166Alpha3 :kakekomi-higaisha-houkoku/absentMeans :kakekomi-higaisha-houkoku/verificationLevel :kakekomi-higaisha-houkoku/verifiedDate :kakekomi-higaisha-houkoku/isPrimarySource])
+    (:invariant "A HanZaiTypePlaybook must have a reviewStatus and lastReviewed timestamp; an unreviewed playbook must not be referenced by active HigaishaHo")
+    (:meaning "Domain invariant for crime type playbooks"))
+
+  (class :kakekomi-higaisha-houkoku/HoukokuKaiiki
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kakekomi-higaisha-houkoku/kaiikiId)
+    (:required [:kakekomi-higaisha-houkoku/kaiikiId :kakekomi-higaisha-houkoku/houkokuId :kakekomi-higaisha-houkoku/acknowledgmentTimestamp :kakekomi-higaisha-houkoku/verificationComplete :kakekomi-higaisha-houkoku/followUpRequired :kakekomi-higaisha-houkoku/notes])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Overseas travel insurance claim requirements that must be met locally before filing."))
+    (:meaning "Acknowledgment record for a filed victim report, tracking verification and follow-up status."))
 
-  (class :kakekomi-kaigai-higaisha/KabariJoukyou
-    (:extends [:kotoba/Resource])
-    (:implements [:kakekomi-kaigai-higaisha/DomainGovernedArtifact])
-    (:primary-key :kakekomi-kaigai-higaisha/entityId)
-    (:required [:kakekomi-kaigai-higaisha/entityId :kakekomi-kaigai-higaisha/iso3166Alpha3 :kakekomi-kaigai-higaisha/coverageState :kakekomi-kaigai-higaisha/totalJurisdictions :kakekomi-kaigai-higaisha/coveredCount])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Explicit record of jurisdiction coverage status, distinguishing absent from not-yet-collected."))
+  (relation :kakekomi-higaisha-houkoku/houkokuHasPlaybook
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:to :kakekomi-higaisha-houkoku/HanZaiTypePlaybook)
+    (:foreign-key :kakekomi-higaisha-houkoku/houkokuId))
 
-  (relation :kakekomi-kaigai-higaisha/higaishaHoukokuHasPlaybook
-    (:from :kakekomi-kaigai-higaisha/HigaishaHoukoku)
-    (:to :kakekomi-kaigai-higaisha/HanZaiTypePlaybook)
-    (:foreign-key :kakekomi-kaigai-higaisha/entityId))
+  (relation :kakekomi-higaisha-houkoku/houkokuHasTetsuzuki
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:to :kakekomi-higaisha-houkoku/RyoujiTetsuzuki)
+    (:foreign-key :kakekomi-higaisha-houkoku/houkokuId))
 
-  (relation :kakekomi-kaigai-higaisha/higaishaHoukokuInJurisdiction
-    (:from :kakekomi-kaigai-higaisha/HigaishaHoukoku)
-    (:to :kakekomi-kaigai-higaisha/HoukokuKaiiki)
-    (:foreign-key :kakekomi-kaigai-higaisha/entityId))
+  (relation :kakekomi-higaisha-houkoku/houkokuHasYoken
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:to :kakekomi-higaisha-houkoku/HokenSeikyuuYoken)
+    (:foreign-key :kakekomi-higaisha-houkoku/houkokuId))
 
-  (relation :kakekomi-kaigai-higaisha/higaishaHoukokuNeedsConsular
-    (:from :kakekomi-kaigai-higaisha/HigaishaHoukoku)
-    (:to :kakekomi-kaigai-higaisha/RyoujiTetsuzuki)
-    (:foreign-key :kakekomi-kaigai-higaisha/entityId))
+  (relation :kakekomi-higaisha-houkoku/jurisdictionHasCoverage
+    (:from :kakekomi-higaisha-houkoku/KabariJoukyou)
+    (:to :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:foreign-key :kakekomi-higaisha-houkoku/coverageId))
 
-  (relation :kakekomi-kaigai-higaisha/higaishaHoukokuRequiresInsurance
-    (:from :kakekomi-kaigai-higaisha/HigaishaHoukoku)
-    (:to :kakekomi-kaigai-higaisha/HokenSeikyuuYoken)
-    (:foreign-key :kakekomi-kaigai-higaisha/entityId))
+  (relation :kakekomi-higaisha-houkoku/houkokuHasKaiiki
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:to :kakekomi-higaisha-houkoku/HoukokuKaiiki)
+    (:foreign-key :kakekomi-higaisha-houkoku/houkokuId))
 
-  (relation :kakekomi-kaigai-higaisha/hokenSeikyuuYokenInJurisdiction
-    (:from :kakekomi-kaigai-higaisha/HokenSeikyuuYoken)
-    (:to :kakekomi-kaigai-higaisha/HoukokuKaiiki)
-    (:foreign-key :kakekomi-kaigai-higaisha/entityId))
+  (cross-relation :kakekomi-higaisha-houkoku/kakekomiHigaishaHoukokuToRepositoryAnchor
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kakekomi-higaisha-houkoku/repositoryAnchorId))
 
-  (action :kakekomi-kaigai-higaisha/register-higaisha-houkoku
-    (:target :kakekomi-kaigai-higaisha/HigaishaHoukoku)
+  (cross-relation :kakekomi-higaisha-houkoku/kakekomiHigaishaHoukokuToCanonicalParent
+    (:from :kakekomi-higaisha-houkoku/HigaishaHoukoku)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kakekomi-higaisha-houkoku/canonicalTargetId))
+
+  (action :kakekomi-higaisha-houkoku/register-higaisha-houkoku
+    (:target :kakekomi-higaisha-houkoku/HigaishaHoukoku)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new victim report record linking jurisdiction, crime type, and consular/insurance needs."))
+    (:meaning "Create a new victim report record linking jurisdiction, crime type playbook, and insurance requirements."))
 
-  (action :kakekomi-kaigai-higaisha/update-houkoku-kaiiki-verification
-    (:target :kakekomi-kaigai-higaisha/HoukokuKaiiki)
+  (action :kakekomi-higaisha-houkoku/record-coverage-gap
+    (:target :kakekomi-higaisha-houkoku/KabariJoukyou)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update the verification status and date for a jurisdiction emergency record."))
+    (:meaning "Log an explicit coverage gap for a jurisdiction, distinguishing not-yet-collected from not-applicable."))
 
-  (action :kakekomi-kaigai-higaisha/flag-insurance-requirement-deadline
-    (:target :kakekomi-kaigai-higaisha/HokenSeikyuuYoken)
+  (action :kakekomi-higaisha-houkoku/review-hanzai-type-playbook
+    (:target :kakekomi-higaisha-houkoku/HanZaiTypePlaybook)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an insurance claim requirement with its deadline proximity for downstream alerting."))
+    (:meaning "Update the review status and timestamp of a crime type playbook after editorial review."))
 
-  (action :kakekomi-kaigai-higaisha/record-coverage-gap
-    (:target :kakekomi-kaigai-higaisha/KabariJoukyou)
+  (action :kakekomi-higaisha-houkoku/update-houkoku-kaiiki-verification
+    (:target :kakekomi-higaisha-houkoku/HoukokuKaiiki)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a jurisdiction as not-yet-collected to prevent downstream systems from treating absence as non-applicability."))
+    (:meaning "Mark a report acknowledgment as verified or flag it for follow-up."))
 
-  (action :kakekomi-kaigai-higaisha/review-hanzai-type-playbook
-    (:target :kakekomi-kaigai-higaisha/HanZaiTypePlaybook)
+  (action :kakekomi-higaisha-houkoku/flag-insurance-requirement-deadline
+    (:target :kakekomi-higaisha-houkoku/HokenSeikyuuYoken)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a crime type playbook as reviewed and update its last-updated timestamp."))
+    (:meaning "Update the last-updated timestamp and flag whether the requirement has a critical collection deadline."))
 
 )
